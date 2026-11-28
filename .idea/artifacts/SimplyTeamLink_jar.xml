@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="SimplyTeamLink:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/SimplyTeamLink_jar</output-path>
+    <root id="archive" name="SimplyTeamLink.jar">
+      <element id="module-output" name="SimplyTeamLink" />
+    </root>
+  </artifact>
+</component>

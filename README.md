@@ -8,19 +8,19 @@ SimplyTeamLink是一个使用Java语言开发的轻量化队伍通信项目，�
 
 ## 项目功能
 
-- [1]更自由的*队伍创建
+- 1.更自由的*队伍创建
 
-- [2]更自由的*加入队伍
-- [3]指定断开链接
+- 2.更自由的*加入队伍
+- 3.指定断开链接
 
-- [4]成员与队长的通信
+- 4.成员与队长的通信
 
-- [5]自动的线程管理
-- [6]自定义消息格式与内容
-- [7]自动处理自定义消息内容
-- [8]通信与线程的异常处理（除了加入队伍IP与端口不存在的情况）
+- 5.自动的线程管理
+- 6.自定义消息格式与内容
+- 7.自动处理自定义消息内容
+- 8.通信与线程的异常处理（除了加入队伍IP与端口不存在的情况）
 
-*注：“自由的”是通过多次实例化相同类达成的效果*
+**注：“自由的”是通过多次实例化相同类达成的效果*
 
 ## 运行环境
 
@@ -28,12 +28,85 @@ Java 25
 
 ## 快速开始
 
-步骤：首先要，其次要
+步骤：
+
+1.首先要在[Releases · Hullsente/SimplyTeamLink](https://github.com/Hullsente/SimplyTeamLink/releases/)下载最新版jar包
+
+2.在Idea新建一个测试项目
+
+3.点击左上角的灰色四条横线（IDEA版本2026），点击Project Structure，在弹出的页面点击左边的Libraries，再点击这个栏的右边栏的加号，点击Java，选择刚才下载的jar包，然后点击Open，点击右下角的Apply，然后点OK
+
+4.在src包下创建一个类，类名为QuickStart，把下面的代码直接复制进去
+
+5.在运行配置里面打开多实例运行，然后点击运行两次
+
+6.第一个运行实例输入1，第二个运行实例输入2（先服务端再客户端）
+
+7.然后在运行实例1输入Hello, joiner!并回车
+
+8.运行实例2打印Hello, joiner!，并输入Hello, owner!并回车
+
+9.运行实例1打印Hello, owner!
+
+10.两个运行实例可以随便输入，最终的效果类似于即时通讯
 
 ```java
+import com.cxk06602.interface_.Handleable;
+import com.cxk06602.interface_.Message;
+import com.cxk06602.team.Team;
+import com.cxk06602.team.TeamOwner;
 
-暂时略过
+import java.util.Scanner;
 
+public class QuickStart {
+    //自定义消息格式
+    static class CommunityMessage implements Message {
+        public static final int COMMUNICATION = 1;//定义消息代码
+
+        public int sendCode = 0;//消息的代码，也就是属于什么消息（这里举的例子是交流）
+        public String content = null;//消息内容
+    }
+    //自定义消息行为
+    static class Communication implements Handleable {
+        @Override
+        public void handle(Message msg) {
+            CommunityMessage message = (CommunityMessage)msg;//向下转型到自定义消息类型
+            if(message.sendCode == CommunityMessage.COMMUNICATION){//判断是否是交流类型
+                System.out.println(message.content);//打印
+            }
+        }
+    }
+    static void main() {
+        Scanner scanner = new Scanner(System.in);
+        Communication communication = new Communication();//提前实例化要设置的自定义消息行为
+        System.out.println("输入1创建队伍，输入2加入队伍");
+        switch (scanner.nextInt()){
+            case 1->{
+                TeamOwner teamOwner = new TeamOwner(15565);//实例化时就创建队伍，这里端口固定为15565
+                teamOwner.setMessageHandling(communication);//设置消息处理
+                while(true){
+                    String messageContent = scanner.nextLine();//从键盘中输入要发送的消息，并保存下来
+                    CommunityMessage communityMessage = new CommunityMessage();//消息类实例化
+                    communityMessage.content = messageContent;//设置消息内容为输入内容
+                    communityMessage.sendCode = CommunityMessage.COMMUNICATION;//设置消息发送代码
+                    teamOwner.sendMessage(communityMessage);//发送消息
+                }
+            }
+            case 2->{
+                scanner.nextLine();//清空输入的缓冲区
+                Team team = new Team("127.0.0.1", 15565);//实例化时就加入队伍，这里固定为127.0.0.1:15565。如果没找到会抛异常
+                team.setMessageHandling(communication);//设置消息处理
+                while(true){
+                    String messageContent = scanner.nextLine();//从键盘中输入要发送的消息，并保存下来
+                    CommunityMessage communityMessage = new CommunityMessage();//消息类实例化
+                    communityMessage.content = messageContent;//设置消息内容为输入内容
+                    communityMessage.sendCode = CommunityMessage.COMMUNICATION;//设置消息发送代码
+                    team.sendMessage(communityMessage);//发送消息
+                }
+            }
+        }
+    }
+}
 ```
 
 ## 项目架构
@@ -100,6 +173,12 @@ SimplyTeamLink
 
 ![](TeamLink架构工程文件.drawio.png)
 
+## 适用场景
+
+简单的小项目。例如联机五子棋，联机谁是卧底，联机大富翁等
+
+绝对不适用于大项目，例如分布式，集群等
+
 ## API说明
 
 ### Team(class)
@@ -159,3 +238,10 @@ SimplyTeamLink
 
 接口说明：自定义消息类型，继承了序列化接口，可以实现此接口来自定义消息格式。这里推荐一个消息类具有发送代码，接收代码，消息内容，发送者，接收者，并且符合JavaBean的格式
 
+## 项目贡献
+
+本人能力极度有限，对于代码审查很具有挑战，如果能为这个微不足道的项目进行贡献我将会非常感激，基本所有的pr我都会通过并合并到主分支，当然我会尽力去代码审查的
+
+## 最后
+
+这是我学习程序以来第一个开源项目的制作，希望这个项目能对和我一样的新手具有很大的帮助
