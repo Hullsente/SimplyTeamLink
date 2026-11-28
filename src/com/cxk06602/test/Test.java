@@ -26,7 +26,7 @@ public class Test {
         }
     }
     static void main() throws InterruptedException {
-        System.out.println("请输入想要成为的端（1服务端；2客户端，3客户端跳过接收直接发送）");
+        System.out.println("请输入想要成为的端（1服务端；2客户端）");
         switch (new Scanner(System.in).nextInt()){
             case 1->{
                 System.out.println("服务端");
@@ -76,27 +76,7 @@ public class Test {
                     teamOwner.sendMessage(community);
                 }
             }
-            case 2 ->{
-                System.out.println("客户端");
-                Team team = new Team();
-                team.join("127.0.0.1", 15565);
-                team.setMessageHandling(message -> {
-                    if(message instanceof Community){
-                        if(((Community) message).sendCode == 1) {
-                            System.out.println(((Community) message).getContent());
-
-                            Community community = new Community();
-                            community.setSendCode(Community.COMMUNICATION);
-                            community.setContent("Hello, owner!");
-
-                            team.sendMessage(community);
-                        }
-                    }
-                });
-                Thread.sleep(5000);
-                team.leave();
-            }
-            case 3->{
+            case 2->{
                 System.out.println("客户端");
                 Team team = new Team();
                 team.join("127.0.0.1", 15565);

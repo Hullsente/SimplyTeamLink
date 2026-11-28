@@ -21,3 +21,105 @@ SimplyTeamLink是一个使用Java语言开发的轻量化队伍通信项目，�
 - [8]通信与线程的异常处理（除了加入队伍IP与端口不存在的情况）
 
 *注：“自由的”是通过多次实例化相同类达成的效果*
+
+## 快速开始
+
+```java
+
+暂时略过
+
+```
+
+## 项目架构
+### 目录
+
+```text
+SimplyTeamLink
+|
+|
++-- src
+|   |
+|   +-- com.cxk06602
+|       |
+|       +-- interface_
+|       |   |
+|       |   +-- Handleable
+|       |   +-- Manage
+|       |   +-- Message
+|       |   +-- OtherRunnable
+|       |
+|       +-- model
+|       |   |
+|       |   +-- ConnectionJoinerThread
+|       |   +-- Message
+|       |   +-- MessageHandlingThread
+|       |   +-- SocketThread
+|       |
+|       +-- server
+|       |   |
+|       |   +-- OwnerServer
+|       |   +-- Server
+|       |
+|       +-- strategy.message
+|       |   |
+|       |   +-- Disband
+|       |   +-- Disconnected
+|       |   +-- JoinerLeave
+|       |
+|       +-- team
+|       |   |
+|       |   +-- Team
+|       |   +-- TeamOwner
+|       |
+|       +-- underlying
+|       |   |
+|       |   +-- IdentityManage
+|       |   +-- MessageManage
+|       |   +-- OtherThreadManage
+|       |   +-- SocketThreadManage
+|       |
+|       +-- test
+|           |
+|           +-- QuickStart
+|           +-- Test
+|
++-- .gitignore
++-- LICENSE
++-- README.md
++-- SimplyTeamLink.iml
+
+```
+
+### 架构图
+
+```text
+             User Application
+                    |
+                    v
+             +-------------+
+             |   Server    |
+             +-------------+
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+   +-------------+     +-------------+
+   |  TeamOwner  |     |    Team     |
+   +-------------+     +-------------+
+          |                   |
+          +---------+---------+
+                    |
+                    v
+             +-------------+
+             | Underlying  |
+             |-------------|
+             | Identity    |
+             | Message     |
+             | Thread      |
+             | Socket      |
+             +-------------+
+                    |
+                    v
+             Network / Threads
+```
+
