@@ -14,40 +14,17 @@ public class TeamOwner {
     private OwnerServer server;
 
     /**
-     * @apiNote 使用指定的端口开设队伍
+     * @apiNote 使用指定的端口创建队伍
      * @param port 指定的端口
      */
     public TeamOwner(int port){
         server = new OwnerServer(port);
     }
     /**
-     * @apiNote 使用随机的端口开设队伍
+     * @apiNote 暂时先不创建队伍
      */
     public TeamOwner(){
-        this(0);
-    }
-
-    /**
-     * @apiNote 加入某个队伍
-     * @param id 设置id
-     * @param ip 设置要链接的ip
-     * @param port 设置要链接的端口号
-     * @return 是否加入成功
-     */
-    @Deprecated
-    public boolean join(int id, String ip, int port){
-        return true;
-    }
-
-    /**
-     * @apiNote 加入某个队伍。随机分配可用id
-     * @param ip 设置要链接的ip
-     * @param port 设置要链接的端口号
-     * @return 是否加入成功
-     */
-    @Deprecated
-    public boolean join(String ip, int port){
-        return true;
+        server = null;
     }
 
     /**
@@ -68,9 +45,8 @@ public class TeamOwner {
      * @apiNote 解散队伍
      */
     public void disband(){
-        if(isDisband()){
+        if(isDisband())
             throw new RuntimeException("Team was disbanded");
-        }
         server.disband();
         server = null;
     }
@@ -82,15 +58,9 @@ public class TeamOwner {
      * @param message 发送的消息
      */
     public void sendMessage(Message message){
+        if(isDisband())
+            throw new RuntimeException("Team was disbanded");
         server.sendMessage(message);
-    }
-    /**
-     * @apiNote 获得消息。如果没有消息则阻塞。应该使用setMessageHandling()
-     * @return 获取道德信息
-     */
-    @Deprecated
-    public Message getMessage(){
-        return server.getMessage();
     }
 
     /**
@@ -99,6 +69,8 @@ public class TeamOwner {
      */
     public void setMessageHandling(Handleable handling){
         //调用OwnerServer的setMessageHandling
+        if(isDisband())
+            throw new RuntimeException("Team was disbanded");
         server.setMessageHandling(handling);
     }
     /**
@@ -106,6 +78,8 @@ public class TeamOwner {
      * @param threadId 想要断开链接的
      */
     public void disconnect(int threadId){
+        if(isDisband())
+            throw new RuntimeException("Team was disbanded");
         server.disconnect(threadId);
     }
 
@@ -114,6 +88,8 @@ public class TeamOwner {
      * @return 链接数量
      */
     public int getConnectionCount(){
+        if(isDisband())
+            throw new RuntimeException("Team was disbanded");
         return server.getAllConnectionId().size();
     }
 
@@ -122,13 +98,16 @@ public class TeamOwner {
      * @return 保存的所有的链接id
      */
     public Set<Integer> getAllConnectionId(){
+        if(isDisband())
+            throw new RuntimeException("Team was disbanded");
         return server.getAllConnectionId();
     }
     /**
      * @apiNote 获得端口
      */
     public int getPort(){
-        if(isDisband())throw new RuntimeException("Team was disbanded");
+        if(isDisband())
+            throw new RuntimeException("Team was disbanded");
         return server.getPort();
     }
 }

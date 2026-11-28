@@ -30,7 +30,7 @@ public class Test {
         switch (new Scanner(System.in).nextInt()){
             case 1->{
                 System.out.println("服务端");
-                TeamOwner teamOwner = new TeamOwner();
+                TeamOwner teamOwner = new TeamOwner(15565);
                 System.out.println("端口号：" + teamOwner.getPort());
                 Community community = new Community();
                 teamOwner.sendMessage(community);
