@@ -37,7 +37,7 @@ public class MessageHandlingThread extends Thread implements OtherRunnable {
             com.cxk06602.interface_.Message message = messageManage.get();
             if(message instanceof Message<?> msg){
                 int sendCode = msg.getSendCode();
-                Handleable handleable = messagingStrategy.get(sendCode);
+                Handleable handleable = messagingStrategy.getOrDefault(sendCode, null);
                 if(handleable != null)handleable.handle(msg);
                 continue;
             }

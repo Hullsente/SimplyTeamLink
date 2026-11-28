@@ -11,7 +11,7 @@ import java.util.Set;
  */
 public class TeamOwner {
     ///业务逻辑字段——所有者
-    private OwnerServer server;
+    private OwnerServer server = null;
 
     /**
      * @apiNote 使用指定的端口创建队伍
@@ -23,22 +23,20 @@ public class TeamOwner {
     /**
      * @apiNote 暂时先不创建队伍
      */
-    public TeamOwner(){
-        server = null;
-    }
+    public TeamOwner(){}
 
     /**
      * @apiNote 指定端口创建房间
      * @param port 设置要链接的端口号
      */
     public void create(int port){
-        server = new OwnerServer(port);
+        if(isDisband())server = new OwnerServer(port);
     }
     /**
      * @apiNote 随机端口创建房间
      */
     public void create(){
-        create(0);
+        if(isDisband())create(0);
     }
 
     /**
