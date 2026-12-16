@@ -19,6 +19,9 @@ public class QuickStart {
     static class Communication implements Handleable{
         @Override
         public void handle(Message msg) {
+            if(msg instanceof com.cxk06602.model.Message<?>){
+                return;
+            }
             CommunityMessage message = (CommunityMessage)msg;//向下转型到自定义消息类型
             if(message.sendCode == CommunityMessage.COMMUNICATION){//判断是否是交流类型
                 System.out.println(message.content);//打印
@@ -31,6 +34,7 @@ public class QuickStart {
         System.out.println("输入1创建队伍，输入2加入队伍");
         switch (scanner.nextInt()){
             case 1->{
+                scanner.nextLine();//清空输入的缓冲区
                 TeamOwner teamOwner = new TeamOwner(15565);//实例化时就创建队伍，这里端口固定为15565
                 teamOwner.setMessageHandling(communication);//设置消息处理
                 while(true){
