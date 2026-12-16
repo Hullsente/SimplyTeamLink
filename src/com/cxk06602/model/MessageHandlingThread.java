@@ -32,14 +32,13 @@ public class MessageHandlingThread extends Thread implements OtherRunnable {
 
     @Override
     public void run() {
-        //循环监听MessageManage下的messages，接收到消息后先看看是不是model.Message类的实例，如果是就走上面的策略模式，然后continue循环
+        //循环监听MessageManage下的messages，接收到消息后先看看是不是model.Message类的实例，如果是就多走上面的策略模式，最后都必须走自定义
         while(loop){
             com.cxk06602.interface_.Message message = messageManage.get();
             if(message instanceof Message<?> msg){
                 int sendCode = msg.getSendCode();
                 Handleable handleable = messagingStrategy.getOrDefault(sendCode, null);
                 if(handleable != null)handleable.handle(msg);
-                continue;
             }
             if(userHandleable == null){
                 continue;
