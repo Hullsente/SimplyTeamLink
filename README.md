@@ -70,6 +70,8 @@ public class QuickStart {
     static class Communication implements Handleable {
         @Override
         public void handle(Message msg) {
+            if(msg instanceof com.cxk06602.model.Message<?>)
+                return;
             CommunityMessage message = (CommunityMessage)msg;//向下转型到自定义消息类型
             if(message.sendCode == CommunityMessage.COMMUNICATION){//判断是否是交流类型
                 System.out.println(message.content);//打印
