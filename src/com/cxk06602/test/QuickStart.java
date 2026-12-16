@@ -28,12 +28,12 @@ public class QuickStart {
             }
         }
     }
-    static void main() {
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Communication communication = new Communication();//提前实例化要设置的自定义消息行为
         System.out.println("输入1创建队伍，输入2加入队伍");
         switch (scanner.nextInt()){
-            case 1->{
+            case 1: {
                 scanner.nextLine();//清空输入的缓冲区
                 TeamOwner teamOwner = new TeamOwner(15565);//实例化时就创建队伍，这里端口固定为15565
                 teamOwner.setMessageHandling(communication);//设置消息处理
@@ -45,7 +45,7 @@ public class QuickStart {
                     teamOwner.sendMessage(communityMessage);//发送消息
                 }
             }
-            case 2->{
+            case 2: {
                 scanner.nextLine();//清空输入的缓冲区
                 Team team = new Team("127.0.0.1", 15565);//实例化时就加入队伍，这里固定为127.0.0.1:15565。如果没找到会抛异常
                 team.setMessageHandling(communication);//设置消息处理

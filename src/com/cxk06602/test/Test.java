@@ -25,10 +25,10 @@ public class Test {
             return content;
         }
     }
-    static void main() throws InterruptedException {
+    public static void main(String[] args) throws InterruptedException {
         System.out.println("请输入想要成为的端（1服务端；2客户端）");
         switch (new Scanner(System.in).nextInt()){
-            case 1->{
+            case 1 : {
                 System.out.println("服务端");
                 TeamOwner teamOwner = new TeamOwner(15565);
                 System.out.println("端口号：" + teamOwner.getPort());
@@ -76,7 +76,7 @@ public class Test {
                     teamOwner.sendMessage(community);
                 }
             }
-            case 2->{
+            case 2 : {
                 System.out.println("客户端");
                 Team team = new Team();
                 team.join("127.0.0.1", 15565);

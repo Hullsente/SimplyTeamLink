@@ -35,7 +35,7 @@ public class OwnerServer {
     public OwnerServer(int port){
         otherThreadManage = new OtherThreadManage(port, socketThreadManage, identityManage, messageManage);
         //准备策略
-        otherThreadManage.addMessageStrategy(com.cxk06602.model.Message.NULL_CODE, _ -> {});
+        otherThreadManage.addMessageStrategy(com.cxk06602.model.Message.NULL_CODE, msg -> {});
         otherThreadManage.addMessageStrategy(com.cxk06602.model.Message.LEAVE_TEAM_CODE, new JoinerLeave(identityManage, socketThreadManage));
 
 

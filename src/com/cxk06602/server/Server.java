@@ -30,7 +30,7 @@ public class Server {
     {
         //在一切开始前，先准备消息策略，也就是自动对（..model.Message）消息进行逻辑处理
         //注意：一定要清楚到底是谁受理请求，例如加入者离开队伍那就是OwnerServer类的实例处理，解散是Server类的实例处理
-        otherThreadManage.addMessageStrategy(com.cxk06602.model.Message.NULL_CODE, _ -> {});
+        otherThreadManage.addMessageStrategy(com.cxk06602.model.Message.NULL_CODE, msg -> {});
         otherThreadManage.addMessageStrategy(com.cxk06602.model.Message.DISBAND_TEAM_CODE, new Disband(identityManage, messageManage, socketThreadManage, otherThreadManage, this));
         otherThreadManage.addMessageStrategy(com.cxk06602.model.Message.DISCONNECTED_CODE, new Disconnected(identityManage, messageManage, socketThreadManage, otherThreadManage, this));
     }
